@@ -1,6 +1,8 @@
 use crate::ascii::options::Options;
+use crate::ascii::raster::{self, Target};
 use crate::cli::args::Parsed;
 use crate::cli::error::CliError;
+use crate::image::Rgba;
 use crate::term;
 
 pub struct AsciiCli {
@@ -11,6 +13,10 @@ pub struct AsciiCli {
     pub no_color: bool,
     pub list_only: bool,
     pub recursive: bool,
+    pub target: Target,
+    pub cover: bool,
+    pub bg: Rgba,
+    pub quality: u8,
 }
 
 pub fn build(p: &Parsed) -> Result<AsciiCli, CliError> {
@@ -39,6 +45,13 @@ pub fn build(p: &Parsed) -> Result<AsciiCli, CliError> {
     let recursive = p.flag(&["r", "recursive"]);
     let list_only = p.flag(&["list"]);
     let preset = p.string(&["preset"], "");
+    let target = raster::parse_px(&p.string(&["px"], "")).map_err(CliError::usage)?;
+    let cover = p.flag(&["cover"]);
+    let bg = raster::parse_bg(&p.string(&["bg"], "#000000")).map_err(CliError::usage)?;
+    let quality = p.usize(&["quality"], 92).map_err(CliError::usage)?;
+    if !(1..=100).contains(&quality) {
+        return Err(CliError::usage("quality debe estar entre 1 y 100"));
+    }
     let tw = term::terminal_width();
     match preset.as_str() {
         "logo" => {
@@ -61,5 +74,17 @@ pub fn build(p: &Parsed) -> Result<AsciiCli, CliError> {
     if o.width < 1 {
         o.width = tw;
     }
-    Ok(AsciiCli { opts: o, out_path, format, force_color, no_color, list_only, recursive })
+    Ok(AsciiCli {
+        opts: o,
+        out_path,
+        format,
+        force_color,
+        no_color,
+        list_only,
+        recursive,
+        target,
+        cover,
+        bg,
+        quality: quality as u8,
+    })
 }

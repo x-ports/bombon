@@ -24,7 +24,7 @@ pub fn print_help() {
     println!("  -w, --width <n>         ancho en caracteres (por defecto terminal)");
     println!("      --height <n>        alto en lineas (por defecto proporcional)");
     println!("  -o, --out <ruta>        archivo o directorio de salida");
-    println!("  -f, --format <fmt>      term | txt | html");
+    println!("  -f, --format <fmt>      term | txt | html | png | jpg");
     println!("      --color/--no-color  fuerza o desactiva color 24-bit");
     println!("      --invert            invierte la luminancia");
     println!("      --threshold <n>     umbral 0-255 (por defecto 128)");
@@ -39,12 +39,18 @@ pub fn print_help() {
     println!("      --preset <p>        logo | wallpaper");
     println!("      --list              solo muestra dimensiones y modo");
     println!();
+    println!("Exportacion de imagen (png/jpg):");
+    println!("      --px <n|WxH>        ancho final o lienzo exacto (p. ej. 1920 o 3840x2160)");
+    println!("      --cover             recorta para llenar el lienzo");
+    println!("      --bg <color>        color de fondo (por defecto #000000)");
+    println!("      --quality <n>       calidad JPEG 1-100 (por defecto 92)");
+    println!();
     println!("Ajustes de adjust:");
     println!("      --brightness <n> --contrast <n> --gamma <n> --saturation <n>");
     println!("      --auto-levels [--clip <n>]");
     println!();
-    println!("Formatos: lee PNG, BMP, PNM/PAM, GIF y JPEG baseline; escribe PNG, BMP, PPM, PGM y PAM.");
-    println!("Sin dependencias: codecs, DEFLATE, Huffman/IDCT y render propios (sin magick/ffmpeg).");
+    println!("Formatos: lee PNG, BMP, PNM/PAM, GIF y JPEG; escribe PNG, BMP, PPM, PGM, PAM y JPEG.");
+    println!("ASCII raster PNG/JPG con rasterizador, glifos y codecs propios (sin magick/ffmpeg).");
 }
 
 pub fn print_modes() {

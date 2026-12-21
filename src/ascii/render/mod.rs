@@ -9,6 +9,8 @@ pub enum Format {
     Term,
     Txt,
     Html,
+    Png,
+    Jpg,
 }
 
 impl Format {
@@ -17,15 +19,25 @@ impl Format {
             "term" | "terminal" => Ok(Self::Term),
             "txt" | "text" => Ok(Self::Txt),
             "html" | "htm" => Ok(Self::Html),
-            other => Err(format!("formato no soportado: {other} (term, txt, html)")),
+            "png" => Ok(Self::Png),
+            "jpg" | "jpeg" => Ok(Self::Jpg),
+            other => Err(format!(
+                "formato no soportado: {other} (term, txt, html, png, jpg)"
+            )),
         }
     }
 
     pub fn extension(self) -> &'static str {
         match self {
             Self::Html => ".html",
+            Self::Png => ".png",
+            Self::Jpg => ".jpg",
             Self::Term | Self::Txt => ".txt",
         }
+    }
+
+    pub fn is_raster(self) -> bool {
+        matches!(self, Self::Png | Self::Jpg)
     }
 }
 
@@ -33,6 +45,10 @@ pub fn infer_format(path: &str) -> Format {
     let lower = path.to_lowercase();
     if lower.ends_with(".html") || lower.ends_with(".htm") {
         Format::Html
+    } else if lower.ends_with(".png") {
+        Format::Png
+    } else if lower.ends_with(".jpg") || lower.ends_with(".jpeg") {
+        Format::Jpg
     } else if lower.ends_with(".txt") || lower.ends_with(".asc") || lower.ends_with(".ansi") {
         Format::Txt
     } else if !path.is_empty() && !path.ends_with('/') && !std::path::Path::new(path).is_dir() {
@@ -56,5 +72,6 @@ pub fn render(grid: &Grid, format: Format, color: bool, title: &str) -> String {
                 plain::render(grid)
             }
         }
+        Format::Png | Format::Jpg => String::new(),
     }
 }

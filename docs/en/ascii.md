@@ -62,6 +62,28 @@ Conversion resizes the source to `width * cols` by `height * rows` sub-pixels
 with a Go-compatible alpha-aware area filter, then samples each terminal cell.
 If `--height` is omitted it is derived from the image ratio and cell aspect.
 
+## Raster image export (PNG/JPG)
+
+```bash
+bombon ascii photo.jpg -m japanese -w 96 --color -o japanese.png --px 1920
+bombon ascii photo.jpg -m blocks -w 240 --color -o blocks.jpg --px 1920 --quality 92
+bombon ascii photo.jpg -m japanese -w 96 --color -o art.png --px 1920x1080 --cover --bg "#101820"
+```
+
+- `-f png` / `-f jpg`, or infer the format from a `.png`/`.jpg`/`.jpeg` `-o`
+  path. Output must be a file or directory; raster formats cannot go to stdout.
+- `--px <n>` scales the cell grid to that pixel width keeping aspect ratio.
+  `--px <W>x<H>` fits inside an exact canvas (letterboxed with `--bg`), or with
+  `--cover` scales to cover and crops the overflow centered.
+- `--bg` accepts `#rgb`, `#rrggbb`, or names `black`, `white`, `red`, `green`,
+  `blue` (default `#000000`). `--quality` sets JPEG quality (1-100, default 92).
+- `blocks`, `quad`, and `braille` are drawn geometrically (rectangles, quadrants
+  and braille dots). `ascii`, `short`, `shade`, `chinese`, `japanese`, and
+  `nerd` use an embedded grayscale glyph atlas (16x32 cells for aspect 0.5
+  styles, 32x32 for CJK), tinted with each cell's 24-bit color.
+- Output images are opaque RGB(A) PNG or baseline 4:4:4 JPEG written by
+  bombon's own codecs; no external rasterizer is invoked.
+
 ## HTML output
 
 `-f html` emits a standalone document with a dark background, a `<pre>` block,

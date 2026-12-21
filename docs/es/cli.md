@@ -35,7 +35,7 @@ No hay TUI. Ejecutar `bombon` sin argumentos muestra la ayuda.
 | `-w`, `--width <n>` | Ancho en celdas de carácter | ancho de terminal (o `$COLUMNS`, luego `80`) |
 | `--height <n>` | Alto en líneas | proporcional según el aspecto de celda del estilo |
 | `-o`, `--out <ruta>` | Archivo o directorio de salida | salida estándar |
-| `-f`, `--format <fmt>` | `term`, `txt`, `html` | inferido de `-o` |
+| `-f`, `--format <fmt>` | `term`, `txt`, `html`, `png`, `jpg` | inferido de `-o` |
 | `--color` | Fuerza color ANSI 24-bit | automático |
 | `--no-color` | Desactiva color | automático |
 | `--invert` | Invierte luminancia | no |
@@ -50,6 +50,10 @@ No hay TUI. Ejecutar `bombon` sin argumentos muestra la ayuda.
 | `-r`, `--recursive` | Expande directorios recursivamente | no |
 | `--preset <p>` | `logo` o `wallpaper` | ninguno |
 | `--list` | Muestra `archivo  WxH  modo` sin dibujar | no |
+| `--px <n\|WxH>` | Ancho de salida raster o lienzo exacto (`png`/`jpg`) | tamaño nativo de celdas |
+| `--cover` | Con `--px WxH`, recorta para llenar en vez de dejar bordes | no |
+| `--bg <color>` | Fondo raster (`#rgb`, `#rrggbb`, nombres) | `#000000` |
+| `--quality <n>` | Calidad JPEG 1-100 | `92` |
 
 Las opciones pueden ir antes o después de los argumentos posicionales. Usa `--`
 para cortar el parseo de opciones. Se admite `--flag=valor` en opciones con valor.
@@ -59,11 +63,15 @@ para cortar el parseo de opciones. Se admite `--flag=valor` en opciones con valo
 | Salida | Formato por defecto | Color por defecto |
 | --- | --- | --- |
 | `-o x.html` / `-f html` | `html` | sí |
+| `-o x.png` / `-f png` | `png` | sí |
+| `-o x.jpg` / `-f jpg` | `jpg` | sí |
 | `-o x.txt` / `-f txt` | `txt` | no |
 | `-o x` (sin extensión) | `txt` | no |
 | terminal / `-f term` | `term` | solo si stdout es una TTY |
 
-`--color` y `--no-color` siempre sobrescriben la elección automática.
+`--color` y `--no-color` siempre sobrescriben la elección automática. Los
+formatos raster (`png`/`jpg`) requieren `-o <archivo-o-directorio>`; no se
+imprimen a stdout.
 
 ## Lotes
 

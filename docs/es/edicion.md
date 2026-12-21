@@ -9,9 +9,10 @@ por la extensión. La entrada se detecta por bytes mágicos, no por extensión.
 bombon convert foto.png foto.bmp
 ```
 
-Extensiones de salida soportadas: `.png`, `.bmp`, `.ppm`, `.pgm`, `.pam`.
-Escribir a `.jpg`, `.jpeg` o `.gif` devuelve error porque esos formatos son solo
-de lectura.
+Extensiones de salida soportadas: `.png`, `.jpg`, `.jpeg`, `.bmp`, `.ppm`,
+`.pgm`, `.pam`. La salida JPEG es baseline 4:4:4 con calidad 92 (usa
+`ascii --quality` para otras calidades JPEG). Escribir a `.gif` devuelve error
+porque GIF es solo de lectura.
 
 ## info
 

@@ -58,9 +58,31 @@ components, 4:4:4 / 4:2:2 / 4:2:0 and other integer sampling factors up to 4,
 scan (or one scan for grayscale), own Huffman decoder, dequantization, 8x8
 IDCT, YCbCr to RGB conversion with centered bilinear chroma upsampling.
 
+Encode: baseline sequential JPEG (SOF0), 8-bit, 3 components at 4:4:4, standard
+Annex K quantization and Huffman tables, quality scaling 1-100, own 8x8 FDCT
+and entropy writer. `convert` uses quality 92; ASCII raster export exposes
+`--quality`.
+
 Limits: progressive (SOF2), arithmetic, lossless, hierarchical, and CMYK
-JPEGs are rejected; multiple non-interleaved scans are rejected. JPEG encoding
-is not implemented.
+JPEGs are rejected; multiple non-interleaved scans are rejected.
+
+## ASCII raster export
+
+`bombon ascii ... -o out.png|jpg` (or `-f png|jpg`) renders the character grid
+to a real image without external tools:
+
+- Cell raster size is 16x32 for styles with aspect 0.5 and 32x32 for CJK styles.
+  The image is rendered directly at the scaled cell size, so `--px WxH` can
+  upscale or downscale without a separate resampling pass.
+- `blocks`, `quad`, and `braille` draw geometry (rectangles, quadrants, braille
+  dots) with the cell foreground/background colors.
+- Other styles sample an embedded grayscale glyph atlas (`src/ascii/raster/glyphs/font.bin`)
+  generated from DejaVu Sans Mono, Hack Nerd Font and Noto Sans CJK SC/JP.
+  Unknown characters fall back to `?`; ideographic space is blank.
+- The glyph atlas is data only: no font shaping library or system font lookup
+  is needed at runtime. See `src/ascii/raster/glyphs/NOTICE.txt` for font
+  attribution.
+- Raster output is opaque; background comes from `--bg` (default black).
 
 ## Common image behavior
 

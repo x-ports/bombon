@@ -60,9 +60,32 @@ escaneo entrelazado (o uno para escala de grises), decodificador Huffman propio,
 descuantización, IDCT 8x8 y conversión YCbCr a RGB con interpolación bilineal
 centrada del croma.
 
+Escritura: JPEG secuencial baseline (SOF0), 8 bits, 3 componentes en 4:4:4,
+tablas de cuantización y Huffman estándar del Anexo K, escalado de calidad
+1-100, FDCT 8x8 y escritor de entropía propios. `convert` usa calidad 92; la
+exportación raster ASCII expone `--quality`.
+
 Límites: se rechazan JPEG progresivo (SOF2), aritmético, sin pérdida,
-jerárquico y CMYK; también varios escaneos no entrelazados. No se implementa
-codificación JPEG.
+jerárquico y CMYK; también varios escaneos no entrelazados.
+
+## Exportación raster ASCII
+
+`bombon ascii ... -o salida.png|jpg` (o `-f png|jpg`) dibuja la rejilla de
+caracteres como imagen real sin herramientas externas:
+
+- El tamaño de celda raster es 16x32 para estilos con aspecto 0.5 y 32x32 para
+  estilos CJK. La imagen se dibuja directamente al tamaño de celda escalado,
+  así `--px WxH` puede ampliar o reducir sin una pasada de remuestreo extra.
+- `blocks`, `quad` y `braille` dibujan geometría (rectángulos, cuadrantes,
+  puntos braille) con los colores de primer plano/fondo de la celda.
+- Los demás estilos muestrean un atlas de glifos en escala de grises embebido
+  (`src/ascii/raster/glyphs/font.bin`) generado desde DejaVu Sans Mono, Hack
+  Nerd Font y Noto Sans CJK SC/JP. Los caracteres desconocidos usan `?` como
+  respaldo; el espacio ideográfico queda en blanco.
+- El atlas es solo datos: en ejecución no se necesita ninguna librería de
+  fuentes ni búsqueda de fuentes del sistema. Ver
+  `src/ascii/raster/glyphs/NOTICE.txt` para atribución de fuentes.
+- La salida raster es opaca; el fondo sale de `--bg` (negro por defecto).
 
 ## Comportamiento común
 

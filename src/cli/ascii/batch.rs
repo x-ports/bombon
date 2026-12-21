@@ -1,25 +1,11 @@
 use super::options::AsciiCli;
 use crate::ascii::convert::convert;
+use crate::ascii::mode::mode_by_name;
 use crate::ascii::render::{self, Format, infer_format};
 use crate::cli::error::{CliError, CmdResult};
 use crate::image::codec;
-use crate::term;
 use std::fs;
 use std::path::{Path, PathBuf};
-
-fn resolve_color(force: bool, no: bool, format: Format) -> bool {
-    if no {
-        return false;
-    }
-    if force {
-        return true;
-    }
-    match format {
-        Format::Html => true,
-        Format::Txt => false,
-        Format::Term => term::stdout_is_tty(),
-    }
-}
 
 pub fn run(positionals: &[String], cli: AsciiCli) -> CmdResult {
     let (files, dir_input, mut had_error) = super::input::expand(positionals, cli.recursive);
@@ -30,14 +16,20 @@ pub fn run(positionals: &[String], cli: AsciiCli) -> CmdResult {
         match infer_format(&cli.out_path) {
             Format::Html => "html".into(),
             Format::Txt => "txt".into(),
+            Format::Png => "png".into(),
+            Format::Jpg => "jpg".into(),
             Format::Term => "term".into(),
         }
     } else {
         cli.format.clone()
     };
     let fmt = Format::parse(&fmt_str).map_err(CliError::usage)?;
+    if fmt.is_raster() && cli.out_path.is_empty() {
+        return Err(CliError::usage("los formatos png/jpg requieren -o <archivo>"));
+    }
     let mut o = cli.opts;
-    o.color = resolve_color(cli.force_color, cli.no_color, fmt);
+    o.color = super::write::resolve_color(cli.force_color, cli.no_color, fmt);
+    let mode = mode_by_name(&o.mode);
     let out_path = cli.out_path;
     let out_is_dir = !out_path.is_empty()
         && (dir_input || files.len() > 1 || Path::new(&out_path).is_dir());
@@ -69,16 +61,26 @@ pub fn run(positionals: &[String], cli: AsciiCli) -> CmdResult {
             .file_name()
             .map(|s| s.to_string_lossy().into_owned())
             .unwrap_or_default();
-        let text = render::render(&grid, fmt, o.color, &title);
         if out_path.is_empty() {
+            let text = render::render(&grid, fmt, o.color, &title);
             if files.len() > 1 {
                 eprintln!("\n── {} ──", file.display());
             }
             print!("{text}");
             continue;
         }
-        if let Err(e) = fs::write(&target, text) {
-            eprintln!("bombon: {}: {e}", target.display());
+        let output = super::write::Output {
+            fmt,
+            mode: &mode,
+            color: o.color,
+            target: cli.target,
+            cover: cli.cover,
+            bg: cli.bg,
+            quality: cli.quality,
+            title: &title,
+        };
+        if let Err(e) = super::write::write(&target, &grid, &output) {
+            eprintln!("bombon: {e}");
             had_error = true;
             continue;
         }

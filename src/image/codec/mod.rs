@@ -5,6 +5,9 @@ pub mod gif;
 pub mod jpeg;
 pub mod png;
 pub mod pnm;
+mod save;
+
+pub use save::{save, save_with_quality};
 
 use crate::image::Image;
 use std::fs;
@@ -73,26 +76,4 @@ pub fn decode(data: &[u8]) -> Result<Image, String> {
 pub fn load(path: &Path) -> Result<Image, String> {
     let data = fs::read(path).map_err(|e| format!("no se pudo leer {}: {e}", path.display()))?;
     decode(&data).map_err(|e| format!("{}: {e}", path.display()))
-}
-
-pub fn save(path: &Path, img: &Image) -> Result<(), String> {
-    let ext = path
-        .extension()
-        .and_then(|e| e.to_str())
-        .unwrap_or("")
-        .to_lowercase();
-    let bytes = match ext.as_str() {
-        "png" => png::encode(img),
-        "bmp" => bmp::encode(img),
-        "ppm" => pnm::encode_ppm(img),
-        "pgm" => pnm::encode_pgm(img),
-        "pam" => pnm::encode_pam(img),
-        "jpg" | "jpeg" | "gif" => {
-            return Err(format!(
-                "bombon no codifica .{ext} (solo decodifica); usa .png, .bmp, .ppm, .pgm o .pam"
-            ));
-        }
-        _ => return Err(format!("extension de salida no soportada: .{ext}")),
-    };
-    fs::write(path, bytes).map_err(|e| format!("no se pudo escribir {}: {e}", path.display()))
 }

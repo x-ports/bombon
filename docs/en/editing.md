@@ -9,8 +9,10 @@ extension. Decoding is detected by magic bytes, not by extension.
 bombon convert photo.png photo.bmp
 ```
 
-Supported output extensions: `.png`, `.bmp`, `.ppm`, `.pgm`, `.pam`. Output to
-`.jpg`, `.jpeg`, or `.gif` returns an error because those formats are decode-only.
+Supported output extensions: `.png`, `.jpg`, `.jpeg`, `.bmp`, `.ppm`, `.pgm`,
+`.pam`. JPEG output is baseline 4:4:4 at quality 92 (use `ascii --quality` for
+other JPEG quality values). Output to `.gif` returns an error because GIF is
+decode-only.
 
 ## info
 

@@ -35,7 +35,7 @@ There is no TUI. Running `bombon` with no arguments prints the help.
 | `-w`, `--width <n>` | Width in character cells | terminal width (or `$COLUMNS`, then `80`) |
 | `--height <n>` | Height in lines | proportional using the style cell aspect |
 | `-o`, `--out <path>` | Output file or directory | standard output |
-| `-f`, `--format <fmt>` | `term`, `txt`, `html` | inferred from `-o` |
+| `-f`, `--format <fmt>` | `term`, `txt`, `html`, `png`, `jpg` | inferred from `-o` |
 | `--color` | Force 24-bit ANSI color | auto |
 | `--no-color` | Disable color | auto |
 | `--invert` | Invert luminance | off |
@@ -50,6 +50,10 @@ There is no TUI. Running `bombon` with no arguments prints the help.
 | `-r`, `--recursive` | Expand directories recursively | off |
 | `--preset <p>` | `logo` or `wallpaper` | none |
 | `--list` | Print `file  WxH  mode` without drawing | off |
+| `--px <n\|WxH>` | Raster output width or exact canvas (`png`/`jpg`) | native cell grid size |
+| `--cover` | With `--px WxH`, crop to fill instead of letterboxing | off |
+| `--bg <color>` | Raster background (`#rgb`, `#rrggbb`, names) | `#000000` |
+| `--quality <n>` | JPEG quality 1-100 | `92` |
 
 Options may appear before or after positional arguments. Use `--` to stop
 option parsing. `--flag=value` is supported for value options.
@@ -59,11 +63,15 @@ option parsing. `--flag=value` is supported for value options.
 | Output | Format default | Color default |
 | --- | --- | --- |
 | `-o x.html` / `-f html` | `html` | on |
+| `-o x.png` / `-f png` | `png` | on |
+| `-o x.jpg` / `-f jpg` | `jpg` | on |
 | `-o x.txt` / `-f txt` | `txt` | off |
 | `-o x` (no extension) | `txt` | off |
 | terminal / `-f term` | `term` | on only if stdout is a TTY |
 
-`--color` and `--no-color` always override the automatic choice.
+`--color` and `--no-color` always override the automatic choice. Raster
+formats (`png`/`jpg`) require `-o <file-or-directory>`; they cannot be printed
+to stdout.
 
 ## Batch behavior
 

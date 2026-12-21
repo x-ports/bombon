@@ -1,0 +1,8 @@
+Glyph bitmaps in font.bin were rasterized at build time from these fonts:
+
+- DejaVu Sans Mono (DejaVu Fonts, Bitstream Vera / DejaVu license)
+- Hack Nerd Font (Hack Fonts MIT license; Nerd Fonts patches MIT license)
+- Noto Sans CJK SC and Noto Sans CJK JP (Adobe, SIL Open Font License 1.1)
+
+The font programs themselves are not redistributed here; only 8-bit grayscale
+coverage masks used by the built-in ASCII raster renderer are embedded.

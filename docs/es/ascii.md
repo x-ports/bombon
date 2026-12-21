@@ -64,6 +64,30 @@ sub-píxeles con un filtro de área consciente de alfa compatible con Go, y lueg
 muestrea cada celda de terminal. Si se omite `--height`, se deriva de la
 proporción de la imagen y del aspecto de celda.
 
+## Exportación de imagen raster (PNG/JPG)
+
+```bash
+bombon ascii foto.jpg -m japanese -w 96 --color -o japones.png --px 1920
+bombon ascii foto.jpg -m blocks -w 240 --color -o bloques.jpg --px 1920 --quality 92
+bombon ascii foto.jpg -m japanese -w 96 --color -o arte.png --px 1920x1080 --cover --bg "#101820"
+```
+
+- `-f png` / `-f jpg`, o infiere el formato por la extensión `.png`/`.jpg`/
+  `.jpeg` de `-o`. La salida debe ser archivo o directorio; los formatos raster
+  no van a stdout.
+- `--px <n>` escala la rejilla de celdas a ese ancho en píxeles conservando la
+  proporción. `--px <W>x<H>` encaja en un lienzo exacto (con bordes `--bg`), o
+  con `--cover` escala para cubrir y recorta el sobrante centrado.
+- `--bg` acepta `#rgb`, `#rrggbb` o nombres `black`, `white`, `red`, `green`,
+  `blue` (por defecto `#000000`). `--quality` fija la calidad JPEG (1-100, 92).
+- `blocks`, `quad` y `braille` se dibujan geométricamente (rectángulos,
+  cuadrantes y puntos braille). `ascii`, `short`, `shade`, `chinese`,
+  `japanese` y `nerd` usan un atlas de glifos en escala de grises embebido
+  (celdas 16x32 para aspecto 0.5, 32x32 para CJK), tintado con el color 24-bit
+  de cada celda.
+- Las imágenes de salida son PNG RGB(A) opaco o JPEG baseline 4:4:4 escritos
+  por los códecs propios de bombon; no se invoca ningún rasterizador externo.
+
 ## Salida HTML
 
 `-f html` genera un documento autónomo con fondo oscuro, un bloque `<pre>` y un
