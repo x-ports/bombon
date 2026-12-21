@@ -107,3 +107,10 @@ src/
 
 Cada archivo fuente tiene como maximo 100 lineas. Las pruebas de integracion
 estan en `tests/` (`codecs`, `ops`, `ascii`, `cli`).
+
+## Licencia
+
+Copyright (C) 2026 x@xscriptor.com
+
+Este proyecto se distribuye bajo la GNU General Public License, version 3 o
+posterior (`GPL-3.0-or-later`). Consulta [LICENSE](LICENSE).

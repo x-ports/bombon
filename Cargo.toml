@@ -3,7 +3,9 @@ name = "bombon"
 version = "0.1.0"
 edition = "2024"
 description = "Edicion de imagenes y arte ASCII en Rust puro, sin dependencias"
-license = "MIT"
+license = "GPL-3.0-or-later"
+authors = ["x@xscriptor.com"]
+repository = "https://github.com/x-ports/bombon"
 
 [lib]
 name = "bombon"
