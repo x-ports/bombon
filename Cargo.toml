@@ -1,0 +1,19 @@
+[package]
+name = "bombon"
+version = "0.1.0"
+edition = "2024"
+description = "Edicion de imagenes y arte ASCII en Rust puro, sin dependencias"
+license = "MIT"
+
+[lib]
+name = "bombon"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bombon"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

@@ -1,0 +1,10 @@
+/target
+/bombon
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.ppm
+*.pgm
+*.pam
