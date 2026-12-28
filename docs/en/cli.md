@@ -4,28 +4,39 @@
 
 ```
 bombon ascii [options] image...
-bombon [options] image...                 alias of ascii
-bombon modes
-bombon help | -h | --help
+bombon a [options] image...               alias of ascii
+bombon [options] image...                 direct alias of ascii
+bombon modes | --modes
+bombon help [command] | -h | --help
 bombon version | -V | --version
 ```
 
-Image commands (see [editing.md](editing.md)):
+There is no TUI. Running `bombon` with no arguments prints the help. Every
+command accepts `--help` (`bombon resize --help`, `bombon adjust --help`, ...),
+and `bombon help <command>` does the same. In `resize` and `crop`, `-h` means
+`--height`, not help.
 
-```
-bombon convert <input> <output>
-bombon info <image>
-bombon resize <input> <output> -w N [-h N] [--filter area|bilinear|nearest]
-bombon crop <input> <output> --x N --y N --width N --height N
-bombon rotate <input> <output> --degrees 90|180|270
-bombon flip <input> <output> --horizontal | --vertical
-bombon grayscale <input> <output>
-bombon invert <input> <output>
-bombon adjust <input> <output> [options]
-bombon blur <input> <output> --radius N
-```
+## Command palette
 
-There is no TUI. Running `bombon` with no arguments prints the help.
+| Command | Form | Accepted options |
+| --- | --- | --- |
+| `ascii`, `a` (or direct) | `bombon ascii [options] image...` | All options in the ASCII options table |
+| `modes`, `--modes` | `bombon modes` | No options; lists styles |
+| `convert` | `bombon convert <input> <output>` | No options; format inferred from extension |
+| `info` | `bombon info <image>` | No options; prints `WxH format` |
+| `resize` | `bombon resize <input> <output> ...` | `-w/--width N`, `-h/--height N`, `--filter area\|bilinear\|nearest` |
+| `crop` | `bombon crop <input> <output> ...` | `--x N`, `--y N`, `--width/-w N`, `--height/-h N` |
+| `rotate` | `bombon rotate <input> <output> ...` | `--degrees N` or `--angle N` (multiples of 90) |
+| `flip` | `bombon flip <input> <output> ...` | `--horizontal`, `--vertical` (combinable) |
+| `grayscale` | `bombon grayscale <input> <output>` | No options |
+| `invert` | `bombon invert <input> <output>` | No options |
+| `adjust` | `bombon adjust <input> <output> ...` | `--brightness N`, `--contrast N`, `--gamma N`, `--saturation N`, `--auto-levels`, `--clip N` |
+| `blur` | `bombon blur <input> <output> ...` | `-r/--radius N` (1..128) |
+| `help` | `bombon help [command]` | No options; general or per-command help |
+| `version` | `bombon version`, `-V`, `--version` | No options |
+
+`bombon --help` prints the complete command and flag summary. Editing details
+are in [editing.md](editing.md).
 
 ## ASCII options
 
@@ -41,19 +52,21 @@ There is no TUI. Running `bombon` with no arguments prints the help.
 | `--invert` | Invert luminance | off |
 | `--threshold <n>` | Threshold 0-255 for blocks/quad/braille | `128` |
 | `--ramp <text>` | Custom character ramp for ramp styles | style ramp |
-| `--contrast` | Auto-levels (fix dark/flat images) | off |
-| `--clip <n>` | Clip percentage for `--contrast` | `0.5` |
+| `--contrast` | Auto-levels (fix dark/flat images); braille and CJK already enable it when tonal range exists | off |
+| `--clip <n>` | Clip percentage for `--contrast`/auto-levels | `0.5` |
 | `--gamma <n>` | Gamma correction (`>1` brightens) | `1.0` |
 | `--brightness <n>` | Brightness multiplier | `1.0` |
 | `--saturation <n>` | Saturation multiplier | `1.0` |
-| `--dither` | Ordered 4x4 Bayer dithering | off |
+| `--dither` | 4x4 Bayer dithering (ramps and blocks/quad/braille threshold); braille enables it by default | off (except braille) |
+| `--no-dither` | Turn off braille automatic dithering | off |
 | `-r`, `--recursive` | Expand directories recursively | off |
 | `--preset <p>` | `logo` or `wallpaper` | none |
 | `--list` | Print `file  WxH  mode` without drawing | off |
 | `--px <n\|WxH>` | Raster output width or exact canvas (`png`/`jpg`) | native cell grid size |
 | `--cover` | With `--px WxH`, crop to fill instead of letterboxing | off |
-| `--bg <color>` | Raster background (`#rgb`, `#rrggbb`, names) | `#000000` |
+| `--bg <color>` | Raster background (`#rgb`, `#rrggbb`, `black`, `white`, `red`, `green`, `blue`) | `#000000` |
 | `--quality <n>` | JPEG quality 1-100 | `92` |
+| `-h`, `--help` | Print general help | — |
 
 Options may appear before or after positional arguments. Use `--` to stop
 option parsing. `--flag=value` is supported for value options.

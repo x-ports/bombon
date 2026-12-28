@@ -4,28 +4,39 @@
 
 ```
 bombon ascii [opciones] imagen...
+bombon a [opciones] imagen...              alias de ascii
 bombon [opciones] imagen...                alias directo de ascii
-bombon modes
-bombon help | -h | --help
+bombon modes | --modes
+bombon help [comando] | -h | --help
 bombon version | -V | --version
 ```
 
-Comandos de imagen (ver [edicion.md](edicion.md)):
+No hay TUI. Ejecutar `bombon` sin argumentos muestra la ayuda. Cada comando
+acepta `--help` (`bombon resize --help`, `bombon adjust --help`, ...) y también
+`bombon help <comando>`. En `resize` y `crop`, `-h` significa `--height`, no
+ayuda.
 
-```
-bombon convert <entrada> <salida>
-bombon info <imagen>
-bombon resize <entrada> <salida> -w N [-h N] [--filter area|bilinear|nearest]
-bombon crop <entrada> <salida> --x N --y N --width N --height N
-bombon rotate <entrada> <salida> --degrees 90|180|270
-bombon flip <entrada> <salida> --horizontal | --vertical
-bombon grayscale <entrada> <salida>
-bombon invert <entrada> <salida>
-bombon adjust <entrada> <salida> [opciones]
-bombon blur <entrada> <salida> --radius N
-```
+## Paleta de comandos
 
-No hay TUI. Ejecutar `bombon` sin argumentos muestra la ayuda.
+| Comando | Forma | Opciones admitidas |
+| --- | --- | --- |
+| `ascii`, `a` (o directo) | `bombon ascii [opciones] imagen...` | Todas las de la tabla de opciones ASCII |
+| `modes`, `--modes` | `bombon modes` | Sin opciones; lista los estilos |
+| `convert` | `bombon convert <entrada> <salida>` | Sin opciones; formato por extensión |
+| `info` | `bombon info <imagen>` | Sin opciones; muestra `RxC formato` |
+| `resize` | `bombon resize <entrada> <salida> ...` | `-w/--width N`, `-h/--height N`, `--filter area\|bilinear\|nearest` |
+| `crop` | `bombon crop <entrada> <salida> ...` | `--x N`, `--y N`, `--width/-w N`, `--height/-h N` |
+| `rotate` | `bombon rotate <entrada> <salida> ...` | `--degrees N` o `--angle N` (múltiplos de 90) |
+| `flip` | `bombon flip <entrada> <salida> ...` | `--horizontal`, `--vertical` (combinables) |
+| `grayscale` | `bombon grayscale <entrada> <salida>` | Sin opciones |
+| `invert` | `bombon invert <entrada> <salida>` | Sin opciones |
+| `adjust` | `bombon adjust <entrada> <salida> ...` | `--brightness N`, `--contrast N`, `--gamma N`, `--saturation N`, `--auto-levels`, `--clip N` |
+| `blur` | `bombon blur <entrada> <salida> ...` | `-r/--radius N` (1..128) |
+| `help` | `bombon help [comando]` | Sin opciones; ayuda general o de un comando |
+| `version` | `bombon version`, `-V`, `--version` | Sin opciones |
+
+`bombon --help` muestra el resumen completo de comandos y flags. Detalles de
+edición en [edicion.md](edicion.md).
 
 ## Opciones de ascii
 
@@ -41,19 +52,21 @@ No hay TUI. Ejecutar `bombon` sin argumentos muestra la ayuda.
 | `--invert` | Invierte luminancia | no |
 | `--threshold <n>` | Umbral 0-255 para blocks/quad/braille | `128` |
 | `--ramp <texto>` | Rampa personalizada para estilos ramp | rampa del estilo |
-| `--contrast` | Auto-niveles (mejora imágenes oscuras/planas) | no |
-| `--clip <n>` | Porcentaje de recorte para `--contrast` | `0.5` |
+| `--contrast` | Auto-niveles (mejora imágenes oscuras/planas); braille y CJK ya lo activan si hay rango tonal | no |
+| `--clip <n>` | Porcentaje de recorte para `--contrast`/auto-niveles | `0.5` |
 | `--gamma <n>` | Corrección gamma (`>1` aclara) | `1.0` |
 | `--brightness <n>` | Multiplicador de brillo | `1.0` |
 | `--saturation <n>` | Multiplicador de saturación | `1.0` |
-| `--dither` | Dithering ordenado Bayer 4x4 | no |
+| `--dither` | Dithering Bayer 4x4 (ramps y umbral de blocks/quad/braille); braille lo usa por defecto | no (salvo braille) |
+| `--no-dither` | Desactiva el dithering automático de braille | no |
 | `-r`, `--recursive` | Expande directorios recursivamente | no |
 | `--preset <p>` | `logo` o `wallpaper` | ninguno |
 | `--list` | Muestra `archivo  WxH  modo` sin dibujar | no |
 | `--px <n\|WxH>` | Ancho de salida raster o lienzo exacto (`png`/`jpg`) | tamaño nativo de celdas |
 | `--cover` | Con `--px WxH`, recorta para llenar en vez de dejar bordes | no |
-| `--bg <color>` | Fondo raster (`#rgb`, `#rrggbb`, nombres) | `#000000` |
+| `--bg <color>` | Fondo raster (`#rgb`, `#rrggbb`, `black`, `white`, `red`, `green`, `blue`) | `#000000` |
 | `--quality <n>` | Calidad JPEG 1-100 | `92` |
+| `-h`, `--help` | Muestra la ayuda general | — |
 
 Las opciones pueden ir antes o después de los argumentos posicionales. Usa `--`
 para cortar el parseo de opciones. Se admite `--flag=valor` en opciones con valor.

@@ -55,3 +55,13 @@ pub fn atlas() -> &'static Atlas {
     static A: OnceLock<Atlas> = OnceLock::new();
     A.get_or_init(Atlas::load)
 }
+
+pub fn coverage(ch: char) -> Option<f64> {
+    let a = atlas();
+    let g = a.glyph(ch)?;
+    let sum: u64 = a.data[g.offset..g.offset + g.w * g.h]
+        .iter()
+        .map(|&v| v as u64)
+        .sum();
+    Some(sum as f64 / (g.w * g.h * 255) as f64)
+}

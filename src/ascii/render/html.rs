@@ -33,7 +33,7 @@ pub fn render(grid: &Grid, color: bool, title: &str) -> String {
     sb.push_str(&html_escape(title));
     sb.push_str("</title>\n");
     sb.push_str("<style>body{background:#111;margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh}");
-    sb.push_str("pre{font-family:'DejaVu Sans Mono','Cascadia Mono',monospace;font-size:10px;line-height:1.0;letter-spacing:0}</style>\n");
+    sb.push_str("pre{font-family:'DejaVu Sans Mono','Cascadia Mono','Noto Sans Mono CJK JP','Noto Sans CJK JP','Noto Sans CJK SC',monospace;font-size:10px;line-height:1.0;letter-spacing:0}</style>\n");
     sb.push_str("<pre>\n");
     for y in 0..grid.h {
         let row = grid.row(y);

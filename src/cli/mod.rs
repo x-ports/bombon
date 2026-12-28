@@ -2,6 +2,7 @@ pub mod args;
 pub mod ascii;
 pub mod error;
 pub mod help;
+mod help_cmds;
 pub mod image;
 
 use error::{CliError, CmdResult};
@@ -32,7 +33,10 @@ fn dispatch(args: &[String]) -> CmdResult {
         "convert" | "info" | "resize" | "crop" | "rotate" | "flip" | "grayscale" | "invert"
         | "adjust" | "blur" => image::run(&args[0], &args[1..]),
         "help" | "-h" | "--help" => {
-            help::print_help();
+            match args.get(1) {
+                Some(cmd) => help::print_cmd(cmd),
+                None => help::print_help(),
+            }
             Ok(())
         }
         "version" | "-V" | "--version" => {

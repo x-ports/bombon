@@ -20,6 +20,10 @@ impl Cell {
     pub fn half(fg: Rgba, bg: Rgba) -> Self {
         Self { ch: '▀', fg, bg, has_bg: true }
     }
+
+    pub fn shaded(ch: char, fg: Rgba, bg: Rgba) -> Self {
+        Self { ch, fg, bg, has_bg: true }
+    }
 }
 
 pub struct Grid {

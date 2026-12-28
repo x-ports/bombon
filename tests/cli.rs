@@ -27,10 +27,15 @@ fn ppm_fixture() -> Vec<u8> {
 fn cli_help_version_and_errors() {
     let out = Command::new(bin()).arg("--help").output().unwrap();
     assert!(out.status.success());
-    assert!(String::from_utf8_lossy(&out.stdout).contains("bombon"));
+    let help = String::from_utf8_lossy(&out.stdout);
+    assert!(help.contains("bombon") && help.contains("--no-dither") && help.contains("--quality"));
     let out = Command::new(bin()).arg("--version").output().unwrap();
     assert!(out.status.success());
     assert!(String::from_utf8_lossy(&out.stdout).contains("bombon 0.1.0"));
+    let out = Command::new(bin()).args(["resize", "--help"]).output().unwrap();
+    assert!(out.status.success() && String::from_utf8_lossy(&out.stdout).contains("--filter"));
+    let out = Command::new(bin()).args(["help", "adjust"]).output().unwrap();
+    assert!(out.status.success() && String::from_utf8_lossy(&out.stdout).contains("--auto-levels"));
     let out = Command::new(bin()).args(["ascii", "--nope"]).output().unwrap();
     assert_eq!(out.status.code(), Some(2));
     let out = Command::new(bin()).args(["convert", "/no/existe.png", "x.png"]).output().unwrap();

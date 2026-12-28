@@ -13,8 +13,8 @@ const VALUES: &[&str] = &[
     "clip", "gamma", "brightness", "saturation", "preset", "px", "bg", "quality",
 ];
 const FLAGS: &[&str] = &[
-    "color", "no-color", "invert", "contrast", "dither", "r", "recursive", "list", "cover",
-    "h", "help",
+    "color", "no-color", "invert", "contrast", "dither", "no-dither", "r", "recursive",
+    "list", "cover", "h", "help",
 ];
 
 pub fn run(args: &[String]) -> CmdResult {

@@ -53,14 +53,17 @@ fn japanese_raster_color_and_canvas() {
     let out = raster::render(&grid, &mode, &ropts(Target::Native, false)).unwrap();
     assert_eq!((out.width, out.height), (64, 64));
     assert!(out.pixels.iter().all(|p| p.a == 255));
-    assert!(out.pixels.iter().any(|p| p.r == 200 && p.g == 100 && p.b == 50));
-    assert!(out.pixels.iter().any(|p| p.r == 0 && p.g == 0 && p.b == 0));
+    let avg_lum: f64 = out.pixels.iter().map(|p| p.luminance()).sum::<f64>()
+        / out.pixels.len() as f64;
+    assert!((95.0..=125.0).contains(&avg_lum), "lum media {avg_lum}");
+    assert!(out.pixels.iter().any(|p| p.r > p.g && p.g > p.b));
     let fit = raster::render(&grid, &mode, &ropts(Target::Canvas(100, 100), false)).unwrap();
     assert_eq!((fit.width, fit.height), (100, 100));
     let cov = raster::render(&grid, &mode, &ropts(Target::Canvas(100, 100), true)).unwrap();
     assert_eq!((cov.width, cov.height), (100, 100));
-    let bg = RasterOptions { color: true, bg: Rgba::rgb(1, 2, 3), ..ropts(Target::Canvas(100, 100), false) };
+    let bg = RasterOptions { color: true, bg: Rgba::rgb(1, 2, 3), ..ropts(Target::Canvas(120, 100), false) };
     let padded = raster::render(&grid, &mode, &bg).unwrap();
+    assert_eq!((padded.width, padded.height), (120, 100));
     assert_eq!(padded.get(0, 0), Rgba::rgb(1, 2, 3));
 }
 

@@ -12,6 +12,10 @@ mod rotate;
 use super::error::CmdResult;
 
 pub fn run(cmd: &str, args: &[String]) -> CmdResult {
+    if args.iter().any(|a| a == "--help") {
+        crate::cli::help::print_cmd(cmd);
+        return Ok(());
+    }
     match cmd {
         "convert" => convert::run(args),
         "info" => info::run(args),

@@ -13,8 +13,8 @@ pub const ASCII_RAMP: &str =
     " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
 const SHORT_RAMP: &str = " .:-=+*#%@";
 const SHADE_RAMP: &str = " ░▒▓█";
-const CHINESE_RAMP: &str = "\u{3000}·丶丿一乙十人八力口土大女子山工小川己心手文日月中木水火田目石米耳肉自舌舟虫行衣言贝走足车金门雨面食马高鱼鸟龙龘";
-const JAPANESE_RAMP: &str = "\u{3000}・、。ぁぃぅぇぉあいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん漢龘";
+const CHINESE_RAMP: &str = "\u{3000}·丶一丿八十人小心工火土门川乙子大力山口水己行贝木马文中手鸟女日车月言石舟衣米舌龙足走自目虫肉金耳食鱼高田雨面龘";
+const JAPANESE_RAMP: &str = "\u{3000}、・。くぃへぅこしぇいつてうとふんりにらさよそえぉたろすやけちひぁもかむせきわるれなをみのまおゆはねめほあぬ漢龘";
 const NERD_RAMP: &str = " \u{F09DF}\u{F09DE}\u{F0A15}\u{F1A0A}\u{F0246}\u{F1395}\u{F04CE}\u{F0764}\u{F02D8}\u{F02D1}\u{F1853}\u{F0F62}\u{F0638}\u{F0025}";
 
 static MODES: [Mode; 9] = [

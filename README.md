@@ -83,8 +83,8 @@ Export raster: `-f png|jpg` (o extension `.png`/`.jpg` en `-o`), `--px <n|WxH>`,
 Opciones: `-m/--mode`, `-w/--width`, `--height`, `-o/--out`, `-f/--format`
 (`term`, `txt`, `html`, `png`, `jpg`), `--color`, `--no-color`, `--invert`,
 `--threshold`, `--ramp`, `--contrast`, `--clip`, `--gamma`, `--brightness`,
-`--saturation`, `--dither`, `-r/--recursive`, `--preset logo|wallpaper`,
-`--list`, `--px`, `--cover`, `--bg`, `--quality`.
+`--saturation`, `--dither`, `--no-dither`, `-r/--recursive`,
+`--preset logo|wallpaper`, `--list`, `--px`, `--cover`, `--bg`, `--quality`.
 
 Estilos: `ascii`, `short`, `shade`, `blocks`, `quad`, `braille`, `chinese`,
 `japanese`, `nerd`.

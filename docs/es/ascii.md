@@ -9,9 +9,9 @@
 | `shade` | ` ░▒▓█` | 1x1 | 0.5 | Bloques de sombreado |
 | `blocks` | `▀▄█` y espacio | 1x2 | 0.5 | Con `--color` usa fg/bg para reconstruir la imagen |
 | `quad` | cuadrantes `▖▗▘▝▚▞` | 2x2 | 0.5 | 16 máscaras de 4 sub-píxeles umbralizados |
-| `braille` | patrones braille | 2x4 | 0.5 | Mayor densidad espacial |
-| `chinese` | caracteres chinos | 1x1 | 1.0 | Glifos anchos; misma rampa que asciix |
-| `japanese` | kana + kanji | 1x1 | 1.0 | Glifos anchos; misma rampa que asciix |
+| `braille` | patrones braille | 2x4 | 0.5 | Mayor densidad espacial; auto-niveles y dithering por defecto |
+| `chinese` | caracteres chinos | 1x1 | 1.0 | Glifos anchos ordenados por cobertura de tinta |
+| `japanese` | kana + kanji | 1x1 | 1.0 | Glifos anchos ordenados por cobertura de tinta |
 | `nerd` | iconos Nerd Font | 1x1 | 0.5 | Requiere una Nerd Font en la terminal |
 
 `bombon modes` imprime esta lista. `--ramp` reemplaza la rampa en estilos ramp;
@@ -41,7 +41,10 @@ Notas para estilos CJK:
 - Los glifos CJK ocupan aproximadamente el doble que los latinos en terminales;
   el estilo usa aspecto de celda `1.0`, así que el alto automático difiere de `ascii`.
 - `--color` emite escapes ANSI `38;2;r;g;b` por glifo. En HTML las celdas llevan
-  `color:#rrggbb` (y `background:#rrggbb` para `blocks`).
+  `color:#rrggbb`; en CJK y `blocks` también `background:#rrggbb` para
+  compensar la cobertura de tinta y evitar imagenes oscuras.
+- Los glifos CJK se eligen por su cobertura real de tinta (rampa ordenada) y
+  activan auto-niveles por defecto si la imagen tiene rango tonal.
 - `--no-color`, o un `.txt` sin `--color`, produce glifos planos.
 
 ## Controles de tono
@@ -50,11 +53,13 @@ El ajuste se calcula sobre luminancia y se aplica a RGB como ganancia, así se
 preservan tono y saturación:
 
 - `--contrast`: auto-niveles por histograma; `--clip` fija el porcentaje de recorte.
+  `braille` y los estilos CJK lo activan solos cuando la imagen tiene rango tonal.
 - `--gamma`: `salida = 255 * (entrada/255)^(1/gamma)`; valores >1 aclaran medios.
 - `--brightness`: multiplicador posterior a gamma.
 - `--saturation`: multiplicador de croma alrededor de la luminancia tras la ganancia.
 - `--invert`: invierte luminancia (o el umbral en blocks/quad/braille).
-- `--dither`: desplazamiento Bayer 4x4 antes de cuantizar la rampa (solo ramps).
+- `--dither`: dithering Bayer 4x4 (ramps y umbral de blocks/quad/braille).
+  `braille` lo activa por defecto; `--no-dither` lo desactiva.
 - `--threshold`: corte para `blocks`, `quad` y `braille`.
 
 ## Resolución y remuestreo
@@ -83,8 +88,8 @@ bombon ascii foto.jpg -m japanese -w 96 --color -o arte.png --px 1920x1080 --cov
 - `blocks`, `quad` y `braille` se dibujan geométricamente (rectángulos,
   cuadrantes y puntos braille). `ascii`, `short`, `shade`, `chinese`,
   `japanese` y `nerd` usan un atlas de glifos en escala de grises embebido
-  (celdas 16x32 para aspecto 0.5, 32x32 para CJK), tintado con el color 24-bit
-  de cada celda.
+  (celdas 16x32 para aspecto 0.5, 32x32 para CJK). En color, `quad`, `braille`
+  y CJK pintan fondo y trazo con dos tonos para conservar el brillo de la celda.
 - Las imágenes de salida son PNG RGB(A) opaco o JPEG baseline 4:4:4 escritos
   por los códecs propios de bombon; no se invoca ningún rasterizador externo.
 
@@ -92,7 +97,8 @@ bombon ascii foto.jpg -m japanese -w 96 --color -o arte.png --px 1920x1080 --cov
 
 `-f html` genera un documento autónomo con fondo oscuro, un bloque `<pre>` y un
 `<span style="color:#...">` por celda coloreada (más color de fondo en medios
-bloques). Las celdas vacías finales no se emiten.
+bloques, cuadrantes, braille y CJK). La pila de fuentes usa Noto Sans CJK JP/SC
+como respaldo para CJK. Las celdas vacías finales no se emiten.
 
 ## Ejemplos
 

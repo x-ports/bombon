@@ -63,6 +63,23 @@ fn half_quad_braille_and_color() {
 }
 
 #[test]
+fn braille_auto_levels_and_color_bg() {
+    let mut dark = Image::new(2, 4);
+    for y in 0..4 {
+        for x in 0..2 {
+            let v = (10 + y * 10 + x * 5) as u8;
+            dark.set(x, y, Rgba::rgb(v, v, v));
+        }
+    }
+    let plain = convert(&dark, &Options { dither: false, ..opts("braille", 1, 1) });
+    assert_ne!(render(&plain, Format::Txt, false, "t"), "\u{2800}\n");
+    let color = convert(&dark, &Options { color: true, dither: false, ..opts("braille", 1, 1) });
+    assert!(color.cells[0].has_bg);
+    let cjk = convert(&dark, &Options { color: true, ..opts("japanese", 1, 1) });
+    assert!(cjk.cells[0].has_bg);
+}
+
+#[test]
 fn html_and_tone() {
     let g = convert(&blocks_image(), &opts("blocks", 2, 2));
     let html = render(&g, Format::Html, true, "a<b>.png");

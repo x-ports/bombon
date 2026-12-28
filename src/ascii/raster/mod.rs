@@ -5,6 +5,7 @@ mod layout;
 mod paint;
 mod size;
 
+pub use glyphs::coverage;
 pub use size::{Target, parse_px};
 
 use geom::paint_cell;

@@ -37,7 +37,8 @@ pub fn build(p: &Parsed) -> Result<AsciiCli, CliError> {
     o.gamma = p.f64(&["gamma"], 1.0).map_err(CliError::usage)?;
     o.brightness = p.f64(&["brightness"], 1.0).map_err(CliError::usage)?;
     o.saturation = p.f64(&["saturation"], 1.0).map_err(CliError::usage)?;
-    o.dither = p.flag(&["dither"]);
+    let no_dither = p.flag(&["no-dither"]);
+    o.dither = p.flag(&["dither"]) || (o.mode == "braille" && !no_dither);
     let out_path = p.string(&["o", "out"], "");
     let format = p.string(&["f", "format"], "");
     let mut force_color = p.flag(&["color"]);

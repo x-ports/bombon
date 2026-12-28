@@ -21,6 +21,9 @@ pub fn paint_cell(
         return;
     }
     let fg = if color { cell.fg } else { Rgba::WHITE };
+    if color && cell.has_bg && mode.kind != "half" {
+        p.fill_rect(x0, y0, x1, y1, cell.bg);
+    }
     match mode.kind {
         "half" => half(p, cell, fg, color, x0, y0, x1, y1),
         "quad" => quad(p, cell, fg, x0, y0, x1, y1),
